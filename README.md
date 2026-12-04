@@ -104,7 +104,7 @@ Versions before 2.0.0 could connect through Home Assistant ingress. Those setups
 | Devices | Matter devices the bridge exposes |
 | Controllers | Paired controllers (fabrics), with their names as an attribute. Unknown while the bridge is stopped, because Matter Hub only reports them for a running bridge |
 | Commissioned | On once a controller has paired |
-| Failed entities | Entities Matter Hub could not expose, with the reasons as an attribute |
+| Failed entities | Entities Matter Hub could not expose, with the reasons as an attribute. Unknown when Matter Hub doesn't report them (for example a stopped bridge) |
 | Restart, Refresh devices, Force sync | Bridge actions from the Matter Hub UI |
 | Open pairing window | Asks Matter Hub to let another controller pair with an already commissioned bridge |
 

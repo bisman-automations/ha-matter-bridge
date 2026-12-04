@@ -111,7 +111,13 @@ BRIDGE_SENSORS: tuple[BridgeSensorDescription, ...] = (
         translation_key="failed_entities",
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda b: len(b.get("failedEntities") or []),
+        # Older Matter Hub versions don't report failed entities at all;
+        # that's unknown, not zero.
+        value_fn=lambda b: (
+            len(b["failedEntities"])
+            if isinstance(b.get("failedEntities"), list)
+            else None
+        ),
         attrs_fn=lambda b: {
             "entities": {
                 f.get("entityId"): f.get("reason")

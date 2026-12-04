@@ -685,3 +685,14 @@ async def test_unchanged_poll_writes_no_state(
     await _poll(hass)
     assert hass.states.get("sensor.living_room_devices").state == "unavailable"
     assert hass.states.get("sensor.matter_hub_status").state == "unavailable"
+
+
+async def test_failed_entities_unknown_when_not_reported(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, health, bridges
+) -> None:
+    """A bridge that doesn't report failed entities shows unknown, not 0."""
+    bridges[0]["failedEntities"] = []
+    await _setup_direct(hass, aioclient_mock, health, bridges)
+    assert hass.states.get("sensor.living_room_failed_entities").state == "0"
+    # The stopped Garage bridge has no failedEntities at all.
+    assert hass.states.get("sensor.garage_failed_entities").state == "unknown"

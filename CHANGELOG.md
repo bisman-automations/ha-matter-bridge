@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.5] - 2026-12-04
+
+### Fixed
+
+- **Failed entities shows unknown when Matter Hub doesn't say.** A bridge that doesn't report its failed entities (a stopped bridge, or an older Matter Hub) showed 0 failed entities, which looked like everything was fine. It now shows unknown until Matter Hub reports a number.
+
 ## [2.1.4] - 2026-11-22
 
 ### Fixed
@@ -130,6 +136,7 @@ This is a major release because the Matter Hub app connection and the Pairing co
   - Diagnostics with pairing codes, fabric IDs and credentials redacted.
   - Tests, Hassfest and HACS validation, and draft releases from CHANGELOG.md.
 
+[2.1.5]: https://github.com/bisman-automations/ha-matter-bridge/compare/v2.1.4...v2.1.5
 [2.1.4]: https://github.com/bisman-automations/ha-matter-bridge/compare/v2.1.3...v2.1.4
 [2.1.3]: https://github.com/bisman-automations/ha-matter-bridge/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/bisman-automations/ha-matter-bridge/compare/v2.1.1...v2.1.2
